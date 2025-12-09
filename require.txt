@@ -26,3 +26,25 @@ Note Import and export
 --------------------------
 export const {Epress }
 export default Express 
+
+--------------------------------------------------------------
+9th Lessons
+------------------
+
+1. environment variable [dev, prod, test, stagging]
+2. folders [ src=> controllers, middlewares, validation schemas, routes, services, config, database  ]
+3. Database [ fs, path ]
+
+======================
+packages are :
+1- dotenv cross-env
+2 - joi or zod 
+
+Format Response 
+must have.
+status code ,
+success,
+message,
+data,
+error
+ 

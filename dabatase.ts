@@ -1,3 +1,3 @@
-import { StudentInterface } from "./types";
+import { StudentInterface } from "./src/types";
 
 export const db: StudentInterface[] = [] 
