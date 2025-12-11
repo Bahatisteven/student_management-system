@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import { CreateStudentsRequest, GetStudentIdParamsReq, StudentInterface } from "../types";
-import { createUser, getAllUser, findUser } from "../services";
-import { ResponseService } from "../utils";
+import { CreateStudentsRequest, GetStudentIdParamsReq, StudentInterface } from "@/types";
+import { createUser, getAllUser, findUser } from "@/services";
+import { ResponseService } from "@/utils";
 const response = new ResponseService();
 export const createStudent = (req: CreateStudentsRequest, res: Response) => {
   try {
