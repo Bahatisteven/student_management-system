@@ -4,6 +4,7 @@ import { config as DotEven } from "dotenv";
 DotEven();
 import { config } from "./config";
 import { mainRouter } from "./routes";
+import { databaseconnection } from "./config";
 
 const app: Express = express();
 app.use(cors());
@@ -18,9 +19,10 @@ app.use((req: Request, res: Response) => {
     message: "router path not found",
   });
 });
-
-app.listen(config.port, () => {
-  console.log(`Our Server is running 🔥 on port ${config.port}`);
+databaseconnection().then(() => {
+  app.listen(config.port, () => {
+    console.log(`Our Server is running 🔥 on port ${config.port}`);
+  });
 });
 
 export default app;

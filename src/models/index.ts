@@ -19,3 +19,5 @@ export const writeFile = (content: any) => {
   const dbPath = path.join(cwd, "./src/database/db.json");
   fs.writeFileSync(dbPath, JSON.stringify(content));
 };
+
+export * from "./User";
