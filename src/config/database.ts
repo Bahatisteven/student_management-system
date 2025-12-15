@@ -15,10 +15,10 @@ export const databaseconnection = async () => {
       .replace("<db_password>", db_password);
     await mongoose
       .connect(db_url, {})
-      .then((value) => {
+      .then((value: typeof mongoose) => {
         console.log(`Our Database is Running`);
       })
-      .catch((err) => console.log(err));
+      .catch((err: Error) => console.log(err));
   } catch (error) {
     return error;
   }

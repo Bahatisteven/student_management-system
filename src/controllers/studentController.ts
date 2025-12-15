@@ -58,7 +58,7 @@ export const createStudent = (req: CreateStudentsRequest, res: Response) => {
 };
 
 export const getAllStudents = (req: Request, res: Response) => {
-  response.response<StudentInterface[]>({
+  return response.response<StudentInterface[]>({
     res,
     data: getAllUser(),
     message: "fetched well",
