@@ -1,2 +1,3 @@
 export * from './studentController'
-export * from './userController'
+export * from './studentAttendanceController'
+

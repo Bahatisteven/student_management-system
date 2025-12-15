@@ -11,7 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/", (req: Request, res: Response) => {
-  res.send("Welcom  to our Server");
+  res.send("Welcome  to our Server");
 });
 app.use(config.prefix, mainRouter);
 app.use((req: Request, res: Response) => {

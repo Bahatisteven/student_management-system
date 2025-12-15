@@ -3,9 +3,9 @@ import {
   CreateStudentsRequest,
   GetStudentIdParamsReq,
   StudentInterface,
-} from "../types";
-import { createUser, getAllUser, findUser } from "../services";
-import { ResponseService } from "../utils";
+} from "@/types";
+import { createUser, getAllUser, findUser } from "@/services";
+import { ResponseService } from "@/utils";
 import * as zod from "zod";
 import {
   createStudentValidationSchema,
