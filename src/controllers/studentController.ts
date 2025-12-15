@@ -1,20 +1,31 @@
 import { Request, Response } from "express";
-import { CreateStudentsRequest, GetStudentIdParamsReq, StudentInterface } from "@/types";
+import {
+  CreateStudentsRequest,
+  GetStudentIdParamsReq,
+  StudentInterface,
+} from "@/types";
 import { createUser, getAllUser, findUser } from "@/services";
 import { ResponseService } from "@/utils";
+import * as zod from "zod";
+import {
+  createStudentValidationSchema,
+  CreateStudentValidationSchemaWithZod,
+} from "../schemas";
 const response = new ResponseService();
 export const createStudent = (req: CreateStudentsRequest, res: Response) => {
   try {
-    const { name, age, isActive } = req.body;
-    if (!name || !age || !isActive) {
-      return res.status(400).json({
-        message: "Your missing field",
-      });
-    }
+    // const { value, error } = createStudentValidationSchema.validate(req.body);
+    // if (error) {
+    //   return res.status(400).json(error);
+    // }
+    const { age, name, isActive } = CreateStudentValidationSchemaWithZod.parse(
+      req.body
+    );
+
     const student = createUser({
-      name,
-      age,
-      isActive,
+      name: name,
+      age: age,
+      isActive: isActive,
     });
     response.response({
       res,
@@ -24,6 +35,14 @@ export const createStudent = (req: CreateStudentsRequest, res: Response) => {
       message: "Student Created Successfully",
     });
   } catch (error) {
+    if (error instanceof zod.ZodError) {
+      return response.response({
+        res,
+        statusCode: 400,
+        data: JSON.parse(error as unknown as  string),
+      });
+    }
+    console.log(error);
     const { message, stack } = error as Error;
     response.response({
       res,
@@ -39,7 +58,7 @@ export const createStudent = (req: CreateStudentsRequest, res: Response) => {
 };
 
 export const getAllStudents = (req: Request, res: Response) => {
-  response.response<StudentInterface[]>({
+  return response.response<StudentInterface[]>({
     res,
     data: getAllUser(),
     message: "fetched well",

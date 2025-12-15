@@ -1,5 +1,6 @@
 import { StudentInterface } from "@/types";
-import { database, writeFile } from "../database";
+import { database, writeFile } from "../models";
+import { UserModal } from "../models";
 export const createUser = ({
   name,
   age,

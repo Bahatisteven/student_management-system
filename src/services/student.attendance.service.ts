@@ -1,49 +1,110 @@
-import { database, writeFile } from "@/database";
-import { StudentAttendanceInterface } from "@/types";
+import { AttendanceModal, IAttendance } from "@/models";
+import mongoose, { Types } from "mongoose";
 
 
-export const createStudentAttendance = ({ studentId, reason, status, date }: {
+export const createStudentAttendance = async ({
+    studentId,
+    reason = "",
+    type = "regular",
+    status = "pending",
+    date,
+}: {
     studentId: string;
-    reason: string;
-    status: "present" | "absent";
+    reason?: string;
+    type?: "regular" | "leave request";
+    status?: "present" | "absent" | "excused" | "pending";
     date: Date;
-}): StudentAttendanceInterface => {
-    const attendanceTable = JSON.parse(database());
-
-    const newId = (attendanceTable.student.length + 1).toString();
-    
-    const newAttendance: StudentAttendanceInterface = {
-        id: newId,
-        studentId,
+}): Promise<IAttendance> => {
+    try {
+        const newAttendance = new AttendanceModal({
+        studentId: new mongoose.Types.ObjectId(studentId),
         reason,
+        type,
         status,
         date,
+        });
+
+        await newAttendance.save();
+        
+        return newAttendance;
+    } catch (error) {
+        throw error;
+    }
+};
+
+
+export const getAllStudentAttendance = async (): Promise<IAttendance[]> => {
+    try {
+        const attendanceRecords = await AttendanceModal
+        .find()
+        .populate("studentId", "name email")
+        .populate("approvedBy", "name email")
+        .sort({ date: -1 });
+        
+        return attendanceRecords;
+    } catch (error) {
+        throw error;
+    }
+};
+
+
+export const findStudentAttendance = async (
+    attendanceId: string
+    ): Promise<IAttendance | null> => {
+        try {
+        const attendance = await attendance
+        .findById(attendanceId)
+        .populate("studentId", "name email")
+        .populate("approvedBy", "name email");
+        
+        return attendance;
+        } catch (error) {
+        throw error;
+        }
     };
 
-    attendanceTable.student.push(newAttendance);
-    writeFile(attendanceTable);
+
+
+
+
+export const getStudentAttendanceByStudentId = async (
+    studentId: string
+    ): Promise<IAttendance[]> => {
+        try {
+            const attendanceRecords = await AttendanceModal
+            .find({ studentId: new mongoose.Types.ObjectId(studentId) })
+            .sort({ date: -1 });
+            return attendanceRecords;
+            } catch (error) {
+                throw error;
+            }
+
+    };
+
+
+export const requestLeaveAttendance = async ({
+    studentId,
+    reason,
+    date,
+}: {
+    studentId: string;
+    reason: string;
+    date: Date;
     
-    return newAttendance;
-};
-
-export const getAllStudentAttendance = (): StudentAttendanceInterface[] => {
-    const attendanceTable = JSON.parse(database());
-    return attendanceTable.student as StudentAttendanceInterface[];
-};
-
-export const findStudentAttendance = (attendanceId: string | number): StudentAttendanceInterface | null => {
-    const attendanceTable = JSON.parse(database());
-    const attendanceRecords = attendanceTable.student as StudentAttendanceInterface[];
-    
-    const attendance = attendanceRecords.find((record) => record.id === attendanceId);
-    return attendance || null;
-};
-
-export const getStudentAttendanceByStudentId = (studentId: string): StudentAttendanceInterface[] => {
-    const attendanceTable = JSON.parse(database());
-    const attendanceRecords = attendanceTable.student as StudentAttendanceInterface[];
-    
-    return attendanceRecords.filter((record) => record.studentId === studentId);
-};
-
-
+    }): Promise<IAttendance> => {
+        try {
+            const leaveRequest = new AttendanceModal({
+            studentId: new mongoose.Types.ObjectId(studentId),
+            reason,
+            type: "leave_request",
+            status: "pending",
+            date,
+            });
+            
+            await leaveRequest.save();
+            
+            return leaveRequest;
+        } catch (error) {
+            throw error;
+        }
+    };
