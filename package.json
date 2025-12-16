@@ -1,0 +1,47 @@
+{
+  "name": "student_mgn",
+  "version": "1.0.0",
+  "description": "we are going to build student management system",
+  "homepage": "https://github.com/Solvit-Africa-Training-Center/node-js-students-management#readme",
+  "bugs": {
+    "url": "https://github.com/Solvit-Africa-Training-Center/node-js-students-management/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Solvit-Africa-Training-Center/node-js-students-management.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon -r tsconfig-paths/register ./src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "@types/joi": "^17.2.2",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.0.1",
+    "typescript": "^5.9.3",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/mongoose": "^5.11.96",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0"
+  }
+}
